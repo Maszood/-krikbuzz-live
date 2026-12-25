@@ -1,1 +1,1 @@
-module.exports = require("../server/index");\n
+module.exports = require("../server/index");
