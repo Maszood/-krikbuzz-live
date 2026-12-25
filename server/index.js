@@ -85,10 +85,10 @@ app.post("/api/ask", async (req, res) => {
       `USER QUESTION: ${question}`
     ].join("\n\n");
     const result = await ai.models.generateContent({
-      model: "gemini-2.5-flash",
+      model: "gemini-3.5-flash-lite",
       contents: prompt
     });
-    res.json({ answer: result.text || "I couldn't generate an answer. Please try again.", model: "gemini-2.5-flash" });
+    res.json({ answer: result.text || "I couldn't generate an answer. Please try again.", model: "gemini-3.5-flash-lite" });
   } catch (error) {
     console.error("Gemini request failed:", error.message);
     res.status(502).json({ error: "Gemini could not answer right now. Check your API key, quota, and network." });
