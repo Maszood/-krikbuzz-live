@@ -1,32 +1,58 @@
-# Krikbuzz Live — AI Cricket Match Centre
+🏗️ System Architecture
 
-A React + Vite frontend with an Express backend. It fetches current matches and scorecards from Cricket Data API (CricAPI), and sends selected match data to Gemini for grounded analysis.
+Krikbuzz Live follows a client-server architecture that integrates live cricket data with AI-powered match analysis.
 
-## Quick start on Mac
-1. Keep this folder somewhere easy to find, such as Desktop.
-2. Double-click `START-KRIKBUZZ.command`.
-3. On first run, TextEdit opens `.env`. Replace the two placeholder values with your own API keys and save. Use newly generated keys; any key previously pasted into a chat should be revoked/rotated.
-4. Return to Terminal and press Return. It installs dependencies and starts the app.
-5. Open http://localhost:5173 if it does not open automatically.
-6. Keep the Terminal window open while using the app. Press Control+C in that window to stop it.
+Architecture Flow
 
-If macOS blocks the command file, right-click it, choose Open, then confirm Open. Alternatively, open Terminal in this folder and run `bash START-KRIKBUZZ.command`.
+        USER
+          |
+          v
+   React + Vite Frontend
+          |
+          v
+    Express.js Backend
+          |
+     +----+-----+
+     |          |
+     v          v
+ Cricket Data   Google Gemini
+ API (CricAPI)  AI API
+     |          |
+     v          v
+ Live Matches   AI Match
+ & Scorecards   Analysis
+     |          |
+     +-----+----+
+           |
+           v
+    JSON Response
+           |
+           v
+    React Dashboard
+           |
+           v
+       USER
 
-## API keys
-- Cricket Data API: https://www.cricketdata.org/
-- Gemini API: https://aistudio.google.com/app/apikey
+Core Components
 
-The `.env` file stays on your computer and is excluded from Git by `.gitignore`. Never paste keys into frontend source code, chat, screenshots, or GitHub.
+* Frontend: React.js and Vite for an interactive cricket dashboard.
+* Backend: Node.js and Express.js for API handling.
+* Cricket Data: CricAPI provides match information and scorecards.
+* AI Integration: Google Gemini generates contextual cricket analysis using supplied match data.
+* Configuration: Environment variables securely manage API credentials.
 
-## Included
-- Current match list fetched server-side from Cricket Data API
-- Match selection and scorecard endpoint
-- Gemini AI assistant grounded in the selected match's supplied API data
-- 60-second refresh (may use the free API quota quickly)
-- Fan chat is local demo UI only; it is not a shared multi-user chat service
+Data Flow
 
-## Honest limitations
-- Match coverage and scorecard access depend on Cricket Data's API plan and the provider's current feed.
-- The app does not fabricate live matches or ball-by-ball events. Ball-by-ball commentary is not implemented in this starter.
-- Verify that your free plan returns the scorecard endpoint you need. If not, the app will show the provider error.
-- A public launch needs hosting, production environment variables, and persistent chat/leaderboard storage if those features are required.
+1. The frontend requests match information from the backend.
+2. The backend fetches available cricket data from CricAPI.
+3. Match information is returned to the frontend.
+4. Users can select a match and ask questions.
+5. The backend sends the selected match context and user question to Gemini.
+6. Gemini generates an AI-powered response.
+7. The response is displayed on the dashboard.
+
+Current Limitations
+
+* Live data availability depends on the cricket API provider.
+* Fan chat currently uses local demo functionality.
+* Ball-by-ball live simulation and persistent storage are not implemented.
